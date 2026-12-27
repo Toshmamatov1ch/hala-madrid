@@ -1,22 +1,28 @@
 import { useEffect, useState } from "react";
 
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 function Players() {
   const [players, setPlayers] = useState([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/players")
+    fetch(`${API}/api/players`)
       .then((res) => {
         if (!res.ok) throw new Error();
         return res.json();
       })
       .then((data) => setPlayers(data))
-      .catch(() => setError("Serverga ulanib bo'lmadi"));
+      .catch(() => setError("Serverga ulanib bo'lmadi"))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
     <section className="py-10 text-white">
       <h2 className="mb-6 text-3xl font-bold">O'yinchilar</h2>
+
+      {loading && <p className="text-gray-400">Yuklanmoqda...</p>}
       {error && <p className="text-red-400">{error}</p>}
 
       <div className="grid gap-4 md:grid-cols-3">
