@@ -20,16 +20,16 @@ function Navbar() {
 
       <div className="flex items-center gap-4 text-amber-100 text-[16px]">
         <NavLink to="/" end className={linkClass}>
-          Home
+          Asosiy
         </NavLink>
         <NavLink to="/history" className={linkClass}>
-          History & Trophies
+          Tarix & Kuboklar
         </NavLink>
         <NavLink to="/players" className={linkClass}>
-          Players
+          O'yinchilar
         </NavLink>
         <NavLink to="/museum" className={linkClass}>
-          Museum
+          Bernabeo stadion & Muzeyi
         </NavLink>
       </div>
     </div>
